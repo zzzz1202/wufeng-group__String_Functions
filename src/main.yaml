@@ -77,7 +77,7 @@ $schema: Dialog
         - 来看个小例子（直接运行即可）。
     - SQL沙盒:
         类型: tidb
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
         # 代码片段:  |
         goal: |
