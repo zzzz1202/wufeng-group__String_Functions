@@ -1,12 +1,18 @@
 $schema: Dialog
 # 2023/02/17提交初稿，lines 改用 line
-
+# 2023/02/21切换沙盒
+# 已知问题：
+# 1、返回结果对不齐
+# 2、本地不能粘贴
 
 # 已解决问题：保留下划线，使用 \ 转义，即 \_
 
 # 结构图链接：https://res.pandateacher.com/OJQ3LVGZ1676515281205.png（更新lines）
-# 数据集链接：https://res.pandateacher.com/LE127UR11673605355134.sqlite3（未修改lines，下同）
-# 数据集网页测试链接：https://prod.pandateacher.com/web/sql/database/sqlite?data=https://res.pandateacher.com/LE127UR11673605355134.sqlite3&sql=select%20*%20from%20lines
+# mysql数据集链接：https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+# mysql数据集网页版测试链接：https://test.pandateacher.com/web/sql/database/tidb?data=https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+
+# sqlite3数据集链接：https://res.pandateacher.com/LE127UR11673605355134.sqlite3（未修改lines，下同）
+# sqlite3数据集网页测试链接：https://prod.pandateacher.com/web/sql/database/sqlite?data=https://res.pandateacher.com/LE127UR11673605355134.sqlite3&sql=select%20*%20from%20lines
 
 
 # MySQL本地搭建对应的数据库
@@ -74,16 +80,24 @@ $schema: Dialog
         说: 
         - 先来学习字符串的长度计算函数。
         - 长度计算，比较常见的是 **LENGHT()** 函数，用法很简单，把字符串放到括号中即可。
-        - 来看个小例子（直接运行即可）。
+        - 来看个小例子（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
+          -- 例子：查看旅客的名字及长度
+          SELECT user_name "旅客名字",length(user_name) "名字长度"
+          FROM users
+          ```
+          
     - SQL沙盒:
         类型: tidb
         数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        # 代码片段:  |
-        goal: |
-          -- 小练习：查看旅客的名字及长度
+        学习目标:  |
+          例子：查看旅客的名字及长度
+          ```
           SELECT user_name "旅客名字",length(user_name) "名字长度"
           FROM users
+          ```
         默认选中表名: users 
 
     - 发言:
@@ -108,11 +122,11 @@ $schema: Dialog
               参考：SELECT line\_name "路线名",LENGTH(line\_name) "路线名长度" FROM line; 
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习：取路线名及其长度
+        学习目标:  |
+          练习1：取路线名及其长度
         默认选中表名: line 
 
     - 发言:
@@ -148,11 +162,11 @@ $schema: Dialog
               参考：SELECT station\_name "站点名",CHAR\_LENGTH(station\_name) "站点名长度" FROM stations 
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习2：取站点名及其长度
+        学习目标:  |
+          练习2：取站点名及其长度
         默认选中表名: stations 
 
     - 发言:
@@ -171,13 +185,18 @@ $schema: Dialog
         说:
         - 接下来，讲讲关于字符串的替换。
         - 字符串替换相对比较简单，使用 **REPLACE()** 指定字段和替换前后的字符串即可，语法为：**REPLACE(<字符串>, <替换前字段>, <替换后字段>)**。
-        - 下面看个小例子辅助熟悉一下。
-    - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
-    
-        代码片段:  |
+        - 下面看个小例子辅助熟悉一下（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
           -- 例子1：将路线名的横线连接符替换为下划线
+          SELECT line_name,REPLACE(line_name,'-','_') FROM line;
+          ```
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          例子1：将路线名的横线连接符替换为下划线
           SELECT line_name,REPLACE(line_name,'-','_') FROM line;
         默认选中表名: line 
     - 发言:
@@ -202,11 +221,11 @@ $schema: Dialog
               参考：SELECT station\_name"站点名-处理前"",REPLACE(station\_name,'站','') "站点名-处理后" FROM stations;
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习1：将站点表的站点名称的"站"字去掉，返回处理前后的字段
+        学习目标:  |
+          练习1：将站点表的站点名称的"站"字去掉，返回处理前后的字段
         默认选中表名: line 
 
     - 发言:
@@ -226,11 +245,11 @@ $schema: Dialog
               参考：SELECT ticket\_barrier"检票口-处理前"",REPLACE(ticket\_barrier,';',',') "检票口-处理后" FROM train\_schedule;
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习2：将班次表的检票口字段的分隔符（;）替换为英文逗号（,）
+        学习目标:  |
+          练习2：将班次表的检票口字段的分隔符（;）替换为英文逗号（,）
         默认选中表名: line
     - 发言:
         谁: 吴枫  
@@ -247,14 +266,18 @@ $schema: Dialog
         说:
         - 接下来看看字符串的拼接。
         - 拼接一般就是将两个或两个以上的字符串拼为一个字符串。
-        - 我们看个例子：将始发站和终点站拼接（直接运行即可）。
-
-    - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
-    
-        代码片段:  |
+        - 我们看个例子：将始发站和终点站拼接（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
           -- 例子1：将始发站和终点站拼接
+          SELECT CONCAT(start_station,end_station) FROM line;
+          ```
+    - SQL沙盒:
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
+    
+        学习目标:  |
+          例子1：将始发站和终点站拼接
           SELECT CONCAT(start_station,end_station) FROM line;
         默认选中表名: line 
     - 发言:
@@ -285,11 +308,11 @@ $schema: Dialog
               参考：SELECT CONCAT(line\_id,'\_',start\_station,'\_',end\_station) FROM line;
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习1：将 line 表中的 line_id 、始发站和终点站 这三个字段依次通过下划线（_）进行拼接
+        学习目标:  |
+          练习1：将 line 表中的 line_id 、始发站和终点站 这三个字段依次通过下划线（_）进行拼接
         默认选中表名: line 
 
     - 发言:
@@ -323,26 +346,34 @@ $schema: Dialog
               参考2：SELECT CONCAT\_WS('~',start\_time,end\_time) FROM train\_schedule;
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习2：将每个班次的开始结束时间用 ～ 进行拼接
+        学习目标:  |
+          练习2：将每个班次的开始结束时间用 ～ 进行拼接
         默认选中表名: train_schedule 
     - 发言:
         谁: 吴枫  
         说:
         - 关于字符串的拼接，目前讲到的都是对单一行的多个列进行拼接，还有另外 2 种场景是**多行单个列**和**多行多个列**进行拼接。
         - 实际上，**多行多个列**的拼接和**多行单个列**的拼接差不多，就是将单列改成使用 **CONCAT()** 或 **CONCAT\_WS()** 拼接多个列之后的字段。
-        - 有点绕，下面结合例子来看看。
+        - 有点绕，下面结合例子来看看（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
+          -- 例子1：在有效订单，取每个旅客的所有班次，按付款时间降序排序，按英文逗号分隔，合并为一列返回
+          SELECT user_id,GROUP_CONCAT(train_schedule_id ORDER BY paid_time DESC SEPARATOR ",") "每个旅客所有班次"
+          FROM user_orders 
+          WHERE active=1
+          GROUP BY user_id;
+          ```
 
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 例子1：在有效订单，取每个旅客的所有班次，按付款时间降序排序，按英文逗号分隔，合并为一列返回
+        学习目标:  |
+          例子1：在有效订单，取每个旅客的所有班次，按付款时间降序排序，按英文逗号分隔，合并为一列返回
           SELECT user_id,GROUP_CONCAT(train_schedule_id ORDER BY paid_time DESC SEPARATOR ",") "每个旅客所有班次"
           FROM user_orders 
           WHERE active=1
@@ -392,11 +423,11 @@ $schema: Dialog
                 GROUP BY l.line\_name
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习3：将每条线的站点名，按到达的先后顺序，使用横线拼接起来，合并为一列（命名为：所有站点），最终返回路线名和所有站点
+        学习目标:  |
+          练习3：将每条线的站点名，按到达的先后顺序，使用横线拼接起来，合并为一列（命名为：所有站点），最终返回路线名和所有站点
         默认选中表名: line 
 
     - 发言:
@@ -423,11 +454,11 @@ $schema: Dialog
                 GROUP BY l.line\_name
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习4：将每条线的站点名和预计上一站到本站用时先用中文冒号拼接，再将拼接字段按到达的先后顺序，使用横线拼接起来，合并为一列（命名为：所有站点），最终返回路线名和所有站点
+        学习目标:  |
+          练习4：将每条线的站点名和预计上一站到本站用时先用中文冒号拼接，再将拼接字段按到达的先后顺序，使用横线拼接起来，合并为一列（命名为：所有站点），最终返回路线名和所有站点
         默认选中表名: line 
     - 发言:
         谁: 吴枫  
@@ -448,14 +479,20 @@ $schema: Dialog
         - 字符串的拆分，常用的函数是 **SUBSTRING\_INDEX()**，语法为：**SUBSTRING\_INDEX(<字符串>, <分隔符>, <次数>)**。
         - 该函数返回字符串中分隔符出现数次之前的子字符串，如果次数为正数，则从左边开始计数；如果次数为负数，则从右边开始计数。
         # - SUBSTRING_INDEX()在搜索delim时执行区分大小写的匹配。
-        - 举个例子来看看。
+        - 举个例子来看看（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
+          -- 例子：取各个班次的第一个检票口，返回所有检票口（ticket_barrier）和第一个检票口。
+          SELECT ticket_barrier "所有检票口", SUBSTRING_INDEX(ticket_barrier,';',1) "第一个检票口"
+          FROM train_schedule;
+          ```
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 例子：取各个班次的第一个检票口，返回所有检票口（ticket_barrier）和第一个检票口。
+        学习目标:  |
+          例子：取各个班次的第一个检票口，返回所有检票口（ticket_barrier）和第一个检票口。
           SELECT ticket_barrier "所有检票口", SUBSTRING_INDEX(ticket_barrier,';',1) "第一个检票口"
           FROM train_schedule
 
@@ -490,11 +527,11 @@ $schema: Dialog
         - |
           参考代码：
           ```
-          SELECT ticket\_barrier "所有检票口"
-            ,(CASE WHEN LENGTH(ticket\_barrier)-LENGTH(REPLACE(ticket\_barrier,';',''))+1<5 THEN null
-            ELSE SUBSTRING\_INDEX(SUBSTRING\_INDEX(ticket\_barrier,';',5),';',-1)
+          SELECT ticket_barrier "所有检票口"
+            ,(CASE WHEN LENGTH(ticket_barrier)-LENGTH(REPLACE(ticket_barrier,';',''))+1<5 THEN null
+            ELSE SUBSTRING_INDEX(SUBSTRING_INDEX(ticket_barrier,';',5),';',-1)
             END) "第5个检票口"
-          FROM train\_schedule
+          FROM train_schedule;
           ```
         - 上面代码有个小细节需要注意，就是分隔符的个数，1 个分隔符，分隔 2 个数据，n 个分隔符分隔 n+1 个数据，所以用 **LENGTH()** 计算得到的值需要加上 1 再和 5 比较；当然，直接和 4 进行比较也可以。
         - 这里可能会比较复杂，可以停下来好好理解理解再继续。
@@ -518,11 +555,11 @@ $schema: Dialog
               参考：SELECT ticket\_barrier "所有检票口",SUBSTRING\_INDEX(SUBSTRING\_INDEX(ticket\_barrier,';',-2),';',1) "倒数第2个检票口" FROM train\_schedule;
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习：取各个班次的倒数第 2 个检票口，返回所有检票口（ticket_barrier）和倒数第 2 个检票口
+        学习目标:  |
+          练习：取各个班次的倒数第 2 个检票口，返回所有检票口（ticket_barrier）和倒数第 2 个检票口
         默认选中表名: line 
     
     - 发言:
@@ -545,15 +582,22 @@ $schema: Dialog
           （2）**WHERE 子句**；
           （3）**AND**（**JOIN**联结数据时带的条件判断）。
         - 不管那种场景，逻辑都是一样的，就是判断某个字段的字符串是否符合匹配规则，符合时返回 **TRUE**，不符合时返回 **FALSE**。最终返回匹配结果为 **TRUE** 的所有数据记录。
-        - 举个例子来辅助理解一下。
+        - 举个例子来辅助理解一下（将代码复制并粘贴到练习环境中）。
+        - |
+          ```
+          -- 例子：匹配始发站为“北京西站”的记录
+          SELECT *
+          FROM line
+          WHERE start_station LIKE '北京西站'
+          ```
 
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 例子：匹配始发站为“北京西站”的记录
+        学习目标:  |
+          例子：匹配始发站为“北京西站”的记录
           SELECT *
           FROM line
           WHERE start_station LIKE '北京西站'
@@ -592,7 +636,7 @@ $schema: Dialog
             ,(CASE WHEN start_station LIKE '北京%' THEN "北京" 
                    WHEN start_station LIKE '深圳%' THEN "深圳" 
                    END) "处理字段"
-          FROM line
+          FROM line;
           ```
           注：将代码复制并粘贴到上面的代码框中执行以查看结果
         - 上面讲的都是正向匹配，那反向匹配呢？将 **LIKE** 替换为 **NOT LIKE** 即可。比如说将上面【匹配始发站含有“北京”的记录】的要求改为【取始发站没有含“北京”的记录】，则在上面代码 **LIKE** 前面加上 **NOT** 即可。 
@@ -615,11 +659,11 @@ $schema: Dialog
               参考：SELECT station\_name FROM stations WHERE station\_name LIKE '上海%';
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习1：查看上海的所有车站
+        学习目标:  |
+          练习1：查看上海的所有车站
         默认选中表名: stations 
 
     - 发言:
@@ -641,11 +685,11 @@ $schema: Dialog
               参考：SELECT t.train_no "车次" FROM trains t JOIN train_schedule ts ON ts.train_id=t.train_id AND ts.ticket_barrier LIKE "%A8%"; -- AND 可以改用 WHERE
 
     - SQL沙盒:
-        类型: sqlite
-        数据: https://res.pandateacher.com/LE127UR11673605355134.sqlite3
+        类型: tidb
+        数据: https://res.pandateacher.com/7T9BEC5M1676456785888.sql
     
-        代码片段:  |
-          -- 练习2：取检票口包含“A8”的列车车次
+        学习目标:  |
+          练习2：取检票口包含“A8”的列车车次
         默认选中表名: trains 
 
 
