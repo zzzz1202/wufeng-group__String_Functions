@@ -4,10 +4,13 @@ $schema: Dialog
 # 已知问题：
 # 1、返回结果对不齐
 # 2、本地不能粘贴
+# 2023/02/27修改备注信息
+
 
 # 已解决问题：保留下划线，使用 \ 转义，即 \_
 
-# 结构图链接：https://res.pandateacher.com/OJQ3LVGZ1676515281205.png（更新lines）
+# 无特别说明都是最新版的文件（2023/02/27）
+# 结构图链接：https://res.pandateacher.com/OJQ3LVGZ1676515281205.png
 # mysql数据集链接：https://res.pandateacher.com/7T9BEC5M1676456785888.sql
 # mysql数据集网页版测试链接：https://test.pandateacher.com/web/sql/database/tidb?data=https://res.pandateacher.com/7T9BEC5M1676456785888.sql
 
@@ -25,6 +28,7 @@ $schema: Dialog
 # mysql> create database if not exists train default charset utf8mb4; -- 创建train数据库，建表和插入数据文件使用该数据库名
 # mysql> use train;                                                   -- 激活数据库
 # mysql> source C:\Users\EDY\Desktop\7T9BEC5M1676456785888.sql        -- 建表并插入数据，路径必须非中文，使用自己文件所在的路径
+
 
 对话:
   标题: 对话标题
@@ -565,7 +569,7 @@ $schema: Dialog
     - 发言:
         谁: 吴枫  
         说:
-        - 好了，字符串的拼接介绍道这里。
+        - 好了，字符串的拼接介绍到这里。
 
 #标题6 ############################################################################################
     - 大纲:
